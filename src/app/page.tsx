@@ -1,5 +1,5 @@
 "use client"
-
+import Counters from "./counter/page";
 import { useState } from "react";
 
 export default function counter() {
@@ -7,6 +7,9 @@ export default function counter() {
 
   return (
     <div>
+      <Counters/>
+
+
       <h1>
         COUNTER APP
       </h1>
@@ -18,15 +21,16 @@ export default function counter() {
       <button onClick={() => setCount(count+1)}>
         Increase
       </button>
-      <hr />
+      <br />
       <button onClick={() => setCount(count-1)}>
         Decrease
       </button>
-
+      <br />
       <button onClick={() => setCount(0)}>
         Reset
       </button>
 
     </div>
+    
   )
 }
