@@ -8,7 +8,8 @@ type State = {
 
 type Action = 
 | { type: "increment" }
-| { type: "decrement" };
+| { type: "decrement" }
+| { type: "reset" };
 
 
 function reducer(state:State, action: Action): State{
@@ -18,6 +19,9 @@ function reducer(state:State, action: Action): State{
         
         case "decrement":
             return { count: state.count - 1 };
+
+        case "reset":
+            return { count: 0 }
 
             default:
                 return state;
@@ -31,16 +35,24 @@ export default function counters() {
 
     return (
         <div>
-            <h1>{state.count}</h1>
+            <h1 className="text-red-500">
+                {state.count}
+            </h1>
 
             <button onClick={() => dispatch({ type: "increment" })}>
                 +
             </button>
 
             <br />
-            
+
             <button onClick={() => dispatch({ type:"decrement" })}>
                 -
+            </button>
+
+            <br />
+
+            <button onClick={() => dispatch({ type:"reset" })}>
+                Reset
             </button>
         </div>
     )
